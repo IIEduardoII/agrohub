@@ -1,0 +1,33 @@
+node_modules
+**/node_modules
+dist
+build
+coverage
+.git
+.webdev
+.manus-logs
+*.manus-starter-*
+
+# Local state must never be baked into the image.
+/data
+/backups
+/legacy
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Local operator secrets, attachments and TLS material.
+/.codex-attachments
+.env
+.env.*
+!/.env.example
+Groq_API.txt
+*.jks
+*.keystore
+*.pem
+/certs
+
+# Android artifacts are built separately from the server image.
+/android

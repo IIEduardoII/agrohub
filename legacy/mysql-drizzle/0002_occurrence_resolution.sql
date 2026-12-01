@@ -1,0 +1,1 @@
+ALTER TABLE `agrohub_occurrences` ADD `resolved` boolean DEFAULT false NOT NULL;

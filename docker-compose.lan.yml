@@ -1,0 +1,9 @@
+# Opcional. Use com docker-compose.yml e certificados já preparados em certs/.
+services:
+  nginx:
+    ports:
+      - "${AGROHUB_LAN_BIND_IP:?Defina o endereço IPv4 da LAN}:${AGROHUB_LAN_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs/agrohub-lan.crt:/etc/nginx/certs/agrohub-lan.crt:ro
+      - ./certs/agrohub-lan.key:/etc/nginx/certs/agrohub-lan.key:ro

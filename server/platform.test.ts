@@ -1,0 +1,54 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { publicPlatformConfig, publicPlatformScript } from "./_core/publicConfig";
+import { getSessionCookieOptions } from "./_core/cookies";
+import { sdk } from "./_core/sdk";
+import { listLLMModels } from "./_core/llm";
+import { generateImage } from "./_core/imageGeneration";
+import { systemRouter } from "./_core/systemRouter";
+import { COOKIE_NAME } from "../shared/const";
+
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+describe("current platform integration", () => {
+  it("keeps the generic system router free of outbound notification actions", () => {
+    expect(Object.keys(systemRouter._def.record)).toEqual(["health"]);
+  });
+
+  it("exposes only named public runtime configuration", () => {
+    const env = { MANUS_PROJECT_ID: "project-test", MANUS_API_KEY: "server-only-test", MANUS_JWT_SECRET: "signing-only-test", DATABASE_URL: "db-only-test", MANUS_API_BROWSER_KEY: "public-browser-test", MANUS_ANALYTICS_ENDPOINT: "https://analytics.example", MANUS_ANALYTICS_WEBSITE_ID: "site-test" };
+    expect(publicPlatformConfig(env)).toMatchObject({ projectId: "project-test", apiBrowserKey: "public-browser-test" });
+    const script = publicPlatformScript(env);
+    for (const value of [env.MANUS_API_KEY, env.MANUS_JWT_SECRET, env.DATABASE_URL]) expect(script).not.toContain(value);
+    const appended: unknown[] = [];
+    const fakeDocument = { createElement: () => ({ setAttribute() {} }), head: { appendChild: (node: unknown) => appended.push(node) } };
+    new Function("window", "document", script)({}, fakeDocument);
+    expect(appended).toHaveLength(0);
+    new Function("window", "document", publicPlatformScript({}))({}, fakeDocument);
+    expect(appended).toHaveLength(0);
+  });
+  it("does not guess a production API when the project environment is absent", async () => {
+    vi.stubEnv("MANUS_API_URL", ""); vi.stubEnv("MANUS_API_KEY", "test-only");
+    const request = vi.fn(); vi.stubGlobal("fetch", request);
+    await expect(listLLMModels()).rejects.toThrow("not configured");
+    expect(request).not.toHaveBeenCalled();
+  });
+  it("does not call managed AI or storage when synthetic platform credentials exist", async () => {
+    vi.stubEnv("MANUS_API_URL", "https://api.example"); vi.stubEnv("MANUS_API_KEY", "test-only");
+    const request = vi.fn();
+    vi.stubGlobal("fetch", request);
+    await expect(listLLMModels()).rejects.toThrow("not configured");
+    await expect(generateImage({ prompt: "synthetic test", originalImages: [] })).rejects.toThrow("MANUS_API_URL is not configured");
+    expect(request).not.toHaveBeenCalled();
+  });
+  it("uses a distinct secure app cookie behind the HTTPS Preview proxy", () => {
+    expect(COOKIE_NAME).not.toBe("app_session_id");
+    expect(getSessionCookieOptions({ protocol: "http", headers: {} } as never)).toMatchObject({ secure: true, httpOnly: true, sameSite: "none" });
+  });
+  it("binds signed app sessions to this project and accepts an empty display name", async () => {
+    vi.stubEnv("MANUS_PROJECT_ID", "project-test");
+    vi.stubEnv("MANUS_JWT_SECRET", "unit-test-signing-key-never-deployed");
+    const token = await sdk.signSession({ openId: "user-test", appId: "project-test", name: "" });
+    expect(await sdk.verifySession(token)).toMatchObject({ openId: "user-test" });
+    vi.stubEnv("MANUS_PROJECT_ID", "different-project");
+    expect(await sdk.verifySession(token)).toBeNull();
+  });
+});

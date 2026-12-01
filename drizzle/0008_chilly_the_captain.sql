@@ -1,0 +1,1 @@
+ALTER TABLE `agrohub_farms` ADD `archived_at` integer;

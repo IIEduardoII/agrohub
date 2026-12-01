@@ -1,0 +1,167 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793935278727,
+      "tag": "0000_volatile_lockjaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794349448837,
+      "tag": "0001_regular_raza",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794351873149,
+      "tag": "0002_reflective_network",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1794352847572,
+      "tag": "0003_swift_tenebrous",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794354201351,
+      "tag": "0004_ancient_apocalypse",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1794355113349,
+      "tag": "0005_great_bastion",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794357431973,
+      "tag": "0006_next_ultimatum",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1794359540926,
+      "tag": "0007_broken_purifiers",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1794364708959,
+      "tag": "0008_chilly_the_captain",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1794365885149,
+      "tag": "0009_high_silverclaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1794367808863,
+      "tag": "0010_nervous_agent_zero",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1794369577456,
+      "tag": "0011_talented_shaman",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1794370566457,
+      "tag": "0012_flawless_zombie",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1794371130123,
+      "tag": "0013_spotty_skaar",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1794371945668,
+      "tag": "0014_outstanding_spectrum",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1794445447653,
+      "tag": "0015_farm_boundaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1794456200017,
+      "tag": "0016_workspace_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1794477801564,
+      "tag": "0017_login_attempt_rate_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1794536866941,
+      "tag": "0018_password_reset_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1794573031296,
+      "tag": "0019_installation_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1794729639016,
+      "tag": "0020_occurrence_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1794736340208,
+      "tag": "0021_occurrence_document_trash",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1794744000000,
+      "tag": "0022_membership_sector",
+      "breakpoints": true
+    }
+  ]
+}
